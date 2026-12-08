@@ -16,7 +16,7 @@ trap 'exit 130' INT TERM
 sed -E -i.bak "s/^ *[0-9]+ *= *nevents/ 10000 = nevents/" "$PROC/Cards/run_card.dat"
 
 TAGS=("$@")
-[ ${#TAGS[@]} -gt 0 ] || TAGS=(mA350_ma50_aligned mA400_ma50_aligned mA450_ma50_aligned mA500_ma50_aligned mA400_ma100_aligned mA450_ma100_aligned mA600_ma50_aligned mA300_ma50_aligned mA500_ma100_aligned mA700_ma50_aligned mA800_ma50_aligned mA450_ma140_aligned mA500_ma140_aligned mA600_ma100_aligned mA350_ma100_aligned mA600_ma140_aligned mA700_ma100_aligned mA800_ma100_aligned mA400_ma140_aligned mA600_ma200_aligned mA250_ma50_aligned mA700_ma140_aligned mA500_ma200_aligned mA800_ma140_aligned mA700_ma200_aligned mA250_ma100_aligned mA300_ma100_aligned mA800_ma200_aligned mA350_ma140_aligned mA300_ma140_aligned mA450_ma200_aligned mA250_ma140_aligned mA350_ma200_aligned mA400_ma200_aligned mA300_ma200_aligned mA250_ma200_aligned)
+[ ${#TAGS[@]} -gt 0 ] || TAGS=(mA400_ma100_aligned mA450_ma100_aligned mA500_ma100_aligned mA450_ma140_aligned mA500_ma140_aligned mA600_ma100_aligned mA350_ma100_aligned mA600_ma140_aligned mA700_ma100_aligned mA800_ma100_aligned mA400_ma140_aligned mA600_ma200_aligned mA700_ma140_aligned mA500_ma200_aligned mA800_ma140_aligned mA700_ma200_aligned mA250_ma100_aligned mA300_ma100_aligned mA800_ma200_aligned mA350_ma140_aligned mA300_ma140_aligned mA450_ma200_aligned mA250_ma140_aligned mA350_ma200_aligned mA400_ma200_aligned mA300_ma200_aligned mA250_ma200_aligned)
 failed=()
 for t in "${TAGS[@]}"; do
   if ls "$PROC/Events/$t"/*delphes_events.root >/dev/null 2>&1; then echo "=== $t: already done, skipping"; continue; fi
